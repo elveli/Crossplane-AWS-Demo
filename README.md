@@ -144,28 +144,7 @@ You pick where the control plane runs:
 
 > **💡 Not sure? Start with Path A.** Every Crossplane step after the cluster setup is identical, so you can move to Path B later without relearning anything.
 
-```text
- Path A: Local                          Path B: AWS
- +-------------------------------+      +-------------------------------+
- | A1. Enable Kubernetes in      |      | B1. terraform apply           |
- |     Docker Desktop            |      |     (VPC, EKS, Crossplane)    |
- | A2. make crossplane-install   |      | B2. make kubeconfig           |
- +---------------+---------------+      +---------------+---------------+
-                 |                                      |
-                 +------------------+-------------------+
-                                    v
-              +-------------------------------------------+
-              | Shared steps (same commands for both)     |
-              |  1. make aws-secret       AWS credentials |
-              |  2. make aws-db-secret    RDS password    |
-              |  3. make aws-setup        providers + AWS |
-              |  4. make crossplane-watch wait for READY  |
-              +---------------------+---------------------+
-                                    v
-              +-------------------------------------------+
-              | Cleanup (per path, see below)             |
-              +-------------------------------------------+
-```
+![Setup paths: local or AWS, then shared steps](docs/setup-paths.svg)
 
 ## Prerequisites
 

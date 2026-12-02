@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Setup paths: local or AWS, then shared steps</title>
+  <desc id="desc">Path A (local): enable Kubernetes in Docker Desktop, then make crossplane-install. Path B (AWS): terraform apply to create the VPC, EKS and Crossplane, then make kubeconfig. Both paths continue with the same shared steps: make aws-secret for AWS credentials, make aws-db-secret for the RDS password, make aws-setup for providers and AWS resources, and make crossplane-watch to wait until resources are READY. Cleanup differs per path.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Background (keeps the diagram readable in GitHub dark mode) -->
+  <rect x="0" y="0" width="900" height="480" fill="#FFFFFF"/>
+
+  <!-- Path A: Local -->
+  <rect x="40" y="20" width="380" height="116" rx="10" fill="#EFF6FF" stroke="#1D63ED" stroke-width="1.5"/>
+  <text x="60" y="48" font-size="15" font-weight="700" fill="#1E3A8A">Path A: Local (Docker Desktop)</text>
+  <text font-size="13" fill="#334155">
+    <tspan x="64" y="76"><tspan font-weight="600">A1.</tspan> Enable Kubernetes in Docker Desktop</tspan>
+    <tspan x="64" y="102"><tspan font-weight="600">A2.</tspan> <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace">make crossplane-install</tspan></tspan>
+  </text>
+
+  <!-- Path B: AWS -->
+  <rect x="480" y="20" width="380" height="116" rx="10" fill="#FFF7ED" stroke="#ED7100" stroke-width="1.5"/>
+  <text x="500" y="48" font-size="15" font-weight="700" fill="#9A3412">Path B: AWS (EKS via Terraform)</text>
+  <text font-size="13" fill="#334155">
+    <tspan x="504" y="76"><tspan font-weight="600">B1.</tspan> <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace">terraform apply</tspan> <tspan fill="#64748B">(VPC, EKS, Crossplane)</tspan></tspan>
+    <tspan x="504" y="102"><tspan font-weight="600">B2.</tspan> <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace">make kubeconfig</tspan></tspan>
+  </text>
+
+  <!-- Merge connectors -->
+  <path d="M230,136 V160 H670 V136" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <line x1="450" y1="160" x2="450" y2="186" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Shared steps -->
+  <rect x="190" y="190" width="520" height="168" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="210" y="218" font-size="15" font-weight="700" fill="#115E59">Shared steps <tspan font-weight="400" font-size="13" fill="#0F766E">(same commands for both paths)</tspan></text>
+  <g font-size="13">
+    <text x="214" y="250" fill="#334155" font-weight="600">1.</text>
+    <text x="234" y="250" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">make aws-secret</text>
+    <text x="470" y="250" fill="#475569">AWS credentials</text>
+
+    <text x="214" y="276" fill="#334155" font-weight="600">2.</text>
+    <text x="234" y="276" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">make aws-db-secret</text>
+    <text x="470" y="276" fill="#475569">RDS password</text>
+
+    <text x="214" y="302" fill="#334155" font-weight="600">3.</text>
+    <text x="234" y="302" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">make aws-setup</text>
+    <text x="470" y="302" fill="#475569">providers + AWS resources</text>
+
+    <text x="214" y="328" fill="#334155" font-weight="600">4.</text>
+    <text x="234" y="328" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">make crossplane-watch</text>
+    <text x="470" y="328" fill="#475569">wait for READY</text>
+  </g>
+
+  <line x1="450" y1="358" x2="450" y2="392" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Cleanup -->
+  <rect x="190" y="396" width="520" height="56" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <text x="210" y="429" font-size="15" font-weight="700" fill="#334155">Cleanup <tspan font-weight="400" font-size="13" fill="#64748B">(differs per path, see below)</tspan></text>
+</svg>
