@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Frontend and infrastructure architecture</title>
+  <desc id="desc">Frontend: the React app (App.tsx) with file tree, search, syntax highlighting and an error boundary is built by Vite in development or served in production, with TypeScript compilation and Tailwind CSS processing. Infrastructure: Terraform creates the AWS VPC, the EKS cluster and installs Crossplane with Helm; the EKS cluster runs the Crossplane control plane and AWS providers; Crossplane manifests then declare S3, RDS, IAM and DynamoDB resources.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Background (keeps the diagram readable in GitHub dark mode) -->
+  <rect x="0" y="0" width="900" height="480" fill="#FFFFFF"/>
+
+  <!-- ===== Frontend column ===== -->
+  <text x="40" y="38" font-size="16" font-weight="700" fill="#0F172A">Frontend (React + Vite)</text>
+
+  <rect x="40" y="60" width="400" height="150" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="60" y="90" font-size="14" font-weight="700" fill="#1E3A8A">React App <tspan font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">(App.tsx)</tspan></text>
+  <text font-size="13" fill="#334155">
+    <tspan x="64" y="116">• File tree viewer (sidebar)</tspan>
+    <tspan x="64" y="138">• Search / filter functionality</tspan>
+    <tspan x="64" y="160">• Syntax highlighting</tspan>
+    <tspan x="64" y="182">• Error boundary</tspan>
+  </text>
+
+  <line x1="240" y1="212" x2="240" y2="246" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="40" y="250" width="400" height="110" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="60" y="280" font-size="14" font-weight="700" fill="#4C1D95">Vite (dev) / Serve (prod)</text>
+  <text font-size="13" fill="#334155">
+    <tspan x="64" y="306">• TypeScript compilation</tspan>
+    <tspan x="64" y="328">• CSS / Tailwind processing</tspan>
+  </text>
+
+  <!-- Column divider -->
+  <line x1="450" y1="60" x2="450" y2="450" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- ===== Infrastructure column ===== -->
+  <text x="460" y="38" font-size="16" font-weight="700" fill="#0F172A">Infrastructure</text>
+
+  <rect x="460" y="60" width="400" height="126" rx="10" fill="#F5F0FF" stroke="#7B42BC" stroke-width="1.5"/>
+  <text x="480" y="90" font-size="14" font-weight="700" fill="#5B2C91">Terraform</text>
+  <text font-size="13" fill="#334155">
+    <tspan x="484" y="116">• AWS VPC</tspan>
+    <tspan x="484" y="138">• EKS cluster</tspan>
+    <tspan x="484" y="160">• Helm release for Crossplane</tspan>
+  </text>
+
+  <line x1="660" y1="188" x2="660" y2="222" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="460" y="226" width="400" height="104" rx="10" fill="#FFF7ED" stroke="#ED7100" stroke-width="1.5"/>
+  <text x="480" y="256" font-size="14" font-weight="700" fill="#9A3412">EKS Cluster</text>
+  <text font-size="13" fill="#334155">
+    <tspan x="484" y="282">• Crossplane control plane</tspan>
+    <tspan x="484" y="304">• AWS providers</tspan>
+  </text>
+
+  <line x1="660" y1="332" x2="660" y2="366" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="460" y="370" width="400" height="80" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="480" y="400" font-size="14" font-weight="700" fill="#115E59">Crossplane Manifests</text>
+  <text font-size="13" fill="#334155">
+    <tspan x="484" y="426">• S3, RDS, IAM, DynamoDB</tspan>
+  </text>
+</svg>

@@ -113,45 +113,7 @@ Crossplane-AWS-Demo/
 
 ## Architecture
 
-### Frontend (React + Vite)
-
-```
-┌─────────────────────────────────────┐
-│         React App (App.tsx)         │
-│  - File tree viewer (sidebar)       │
-│  - Search/filter functionality      │
-│  - Syntax highlighting              │
-│  - Error boundary                   │
-└─────────────────────────────────────┘
-         ↓
-┌─────────────────────────────────────┐
-│    Vite (Dev) / Serve (Prod)       │
-│    TypeScript compilation           │
-│    CSS/Tailwind processing          │
-└─────────────────────────────────────┘
-```
-
-### Infrastructure
-
-```
-┌──────────────────────────────┐
-│    Terraform                 │
-│  - AWS VPC                   │
-│  - EKS Cluster               │
-│  - Helm for Crossplane       │
-└──────────────────────────────┘
-         ↓
-┌──────────────────────────────┐
-│    EKS Cluster               │
-│  - Crossplane Control Plane  │
-│  - AWS Providers             │
-└──────────────────────────────┘
-         ↓
-┌──────────────────────────────┐
-│    Crossplane Manifests      │
-│  - S3, RDS, IAM, DynamoDB   │
-└──────────────────────────────┘
-```
+![Frontend and infrastructure architecture](development-architecture.svg)
 
 ---
 
